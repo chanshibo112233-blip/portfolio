@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shibo Chan — Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #f7f7f4; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useRef, useState } = React;
+
+    const RP = "assets/REBOOT PROTOCOL";
+    const BA = "assets/THE BLOOM AFTER US";
+
+    function asset(path) {
+      return encodeURI(path);
+    }
+
+    const projects = [
+      {
+        id: "project-1",
+        label: "Project 1",
+        title: "REBOOT PROTOCOL",
+        year: "2026",
+        type: "AI fashion film for Gentle Monster",
+        duration: "00:26",
+        tools: "Weavy, Midjourney, ComfyUI",
+        image: asset(RP + "/Process/jpg/gentle monster_Gemini 3.1 Flash (Nano Banana 2)_2026-03-29_16-48-36.jpg"),
+        imagePosition: "center 42%",
+        video: asset(RP + "/final_result/3月27日 (1).mp4"),
+        workflowLink: "https://app.weavy.ai/flow/loOtjTnMA0mvbOHniC26IC",
+        materialsLink: "https://drive.google.com/drive/folders/1RmYg5rn0hUypBSUihLX8mWat6Dy-eB9h?usp=sharing",
+        accent: "from-cyan-100 via-white to-lime-100",
+        statement:
+          "Inspired by the damaged amusement-park robots in Futureworld, Reboot Protocol imagines a synthetic body in the process of repair. In the film, eyewear is no longer a passive accessory, but a mechanism that brings the body back online. Created as an AI fashion film for Gentle Monster, the work reframes glasses as a threshold between vision, machine logic, and artificial life.",
+        visualTreatment: [
+          "Cinematic lighting, 4:5 aspect ratio. The overall image carries a cold, severe, almost sterile tone. The lighting is hard and directional, creating strong contrasts between light and shadow, as if the scene takes place in an operating room or a medical examination space. The atmosphere feels oppressive, clinical, and dehumanized.",
+          "The model lies flat on a hospital bed, with the body almost completely still. The camera angle references the composition of the poster image: a close-up of the face from approximately a 45-degree angle on the front-left side. The framing focuses tightly on the head and facial area, with the camera positioned close to the subject, creating an intense sense of visual pressure.",
+          "There is a subtle but recognizable seam or dividing line between the model's face and head, suggesting that the face is actually a detachable outer shell. She wears a pair of sunglasses, which are fixed onto this face.",
+          "A pair of hands wearing medical gloves enters the frame. The movements are calm, precise, and emotionless, as if performing a standardized replacement procedure. Using a tool, the hands gently pry up the facial shell from its edge, then slowly remove it together with the sunglasses. The movement lifts slightly toward the forehead, making the action feel both physically plausible and uncanny. The old face is moved out of the frame, and the hands then place a new face onto the model, completing one replacement.",
+          "After approximately five to six seconds, the process happens again: the gloved hands re-enter the frame and repeat the sequence of prying, removing, moving away, and replacing. The video ultimately forms a seamless loop, as if the model's face can be continuously detached, replaced, and updated, creating a cold, mechanical, and unsettling sense of repetition.",
+        ],
+        visualReferences: [
+          { image: asset(RP + "/Visual_Reference/whiteboard_exported_image (7).png"), title: "Visual Reference 01" },
+          { image: asset(RP + "/Visual_Reference/whiteboard_exported_image (8).png"), title: "Visual Reference 02" },
+          { image: asset(RP + "/Visual_Reference/whiteboard_exported_image (1).png"), title: "Visual Reference 03" },
+          { image: asset(RP + "/Visual_Reference/whiteboard_exported_image (2).png"), title: "Visual Reference 04" },
+          { image: asset(RP + "/Visual_Reference/whiteboard_exported_image (3).png"), title: "Visual Reference 05" },
+          { image: asset(RP + "/Visual_Reference/whiteboard_exported_image (4).png"), title: "Visual Reference 06" },
+          { image: asset(RP + "/Visual_Reference/whiteboard_exported_image (5).png"), title: "Visual Reference 07" },
+        ],
+        productImages: [
+          { image: asset(RP + "/Product_Images/1/11005068_SIDE.jpg"), title: "Product Image 01" },
+          { image: asset(RP + "/Product_Images/1/11005068_D_45.jpg"), title: "Product Image 02" },
+          { image: asset(RP + "/Product_Images/1/11005068_D_45_DETAIL.jpg"), title: "Product Image 03" },
+          { image: asset(RP + "/Product_Images/1/11005068_FRONT.jpg"), title: "Product Image 04" },
+        ],
+        characterReferences: [
+          { image: asset(RP + "/Protagonist_Appearance_Reference/fe155f4cad78932d6b1b9b0c2b0a446b.jpg"), title: "Appearance Reference 01" },
+          { image: asset(RP + "/Protagonist_Appearance_Reference/4a89613b61667d15f60bc1ac77c29c51.jpg"), title: "Appearance Reference 02" },
+          { image: asset(RP + "/Protagonist_Appearance_Reference/71dd84dbd5782c81263c920bbea19a30.jpg"), title: "Appearance Reference 03" },
+          { image: asset(RP + "/Protagonist_Appearance_Reference/107c2bab33a57caf9c174e1120ee9053.jpg"), title: "Appearance Reference 04" },
+          { image: asset(RP + "/Protagonist_Appearance_Reference/25661e4a9eca41e245b044c3cbeab579.jpg"), title: "Appearance Reference 05" },
+          { image: asset(RP + "/Protagonist_Appearance_Reference/c95f71af1d68451edd3acc477c4869ec.jpg"), title: "Appearance Reference 06" },
+          { image: asset(RP + "/Protagonist_Appearance_Reference/cbf8989570472e18c86ed115742e14fd.jpg"), title: "Appearance Reference 07" },
+          { image: asset(RP + "/Protagonist_Appearance_Reference/db54779cb259937e5f32e42e16aeeb03.jpg"), title: "Appearance Reference 08" },
+        ],
+        conceptBoard: [
+          { image: asset(RP + "/Midjourney_Concept/u8662573464_a_photorealistic_cinematic_close-up_of_a_woman_ly_a373f307-19d1-4ef9-950a-bcb00129197a_2.png"), title: "Midjourney Concept 01" },
+          { image: asset(RP + "/Midjourney_Concept/u8662573464_a_photorealistic_cinematic_close-up_of_a_woman_ly_3a7eac51-c9c8-43cd-ba70-342edbb192ae_2.png"), title: "Midjourney Concept 02" },
+          { image: asset(RP + "/Midjourney_Concept/u8662573464_a_photorealistic_cinematic_close-up_of_a_woman_ly_751a94a1-5d0c-492f-b225-5e1679049d03_1.png"), title: "Midjourney Concept 03" },
+          { image: asset(RP + "/Midjourney_Concept/u8662573464_a_photorealistic_cinematic_close-up_of_a_woman_ly_751a94a1-5d0c-492f-b225-5e1679049d03_2.png"), title: "Midjourney Concept 04" },
+          { image: asset(RP + "/Midjourney_Concept/u8662573464_a_photorealistic_cinematic_close-up_of_a_woman_ly_751bd622-cd2a-4477-ace1-4fa9b3f17d19_0.png"), title: "Midjourney Concept 05" },
+        ],
+      },
+      {
+        id: "project-2",
+        label: "Project 2",
+        title: "THE BLOOM AFTER US",
+        year: "2026",
+        type: "Narrative AI short film",
+        duration: "01:05",
+        tools: "Weavy, Midjourney, ComfyUI",
+        image: asset(BA + "/process/images/jpg/untitled_Export_2026-04-22_20-35-05.jpg"),
+        video: asset(BA + "/4月23日.mp4"),
+        workflowLink: "https://app.weavy.ai/flow/KRpJqHRJeJMvRwyAEKEx1J",
+        materialsLink: "https://drive.google.com/drive/folders/1JJSEFDn4gbh1b1PADaRUhIeuronIwFAJ?usp=sharing",
+        accent: "from-violet-100 via-white to-sky-100",
+        statement:
+          "The Bloom After Us is a narrative AI video that imagines an alien organism invading Earth through airborne spores, transforming the city into a landscape of otherworldly vegetation. Following one of the few remaining survivors, the film explores a world where human civilization has receded and another form of life begins to take root.",
+        visualTreatment: [],
+        storyboard: [
+          { title: "Storyboard 01", description: "First-person view of the survivor pushing through a dense jungle of alien plants, struggling to move forward through the overgrown city.", image: asset(BA + "/storyboard/untitled_Gemini 3.1 Flash (Nano Banana 2)_2026-04-18_05-05-49.png") },
+          { title: "Storyboard 02", description: "Third-person view of the survivor emerging from the dense alien overgrowth and stepping onto an abandoned city street, where buildings and roads have been overtaken by invasive extraterrestrial plants.", image: asset(BA + "/storyboard/untitled_Gemini 3.1 Flash (Nano Banana 2)_2026-04-20_04-00-56.png") },
+          { title: "Storyboard 03", description: "As the survivor continues through the overgrown city, she notices something unusual and pauses, scanning the surroundings with caution.", image: asset(BA + "/process/images/untitled_Gemini 3.1 Flash (Nano Banana 2)_2026-04-22_20-33-04.png") },
+          { title: "Storyboard 04", description: "A strange fungal cap pulses and writhes on the cracked ground, as if something is about to grow from beneath the surface.", image: asset(BA + "/process/images/untitled_Gemini 3.1 Flash (Nano Banana 2)_2026-04-22_20-33-21.png") },
+          { title: "Storyboard 05", description: "The alien plant sprouts from the cracked ground. The survivor pulls it free and lifts it up, examining the strange organism closely.", image: asset(BA + "/process/images/untitled_Gemini 3.1 Flash (Nano Banana 2)_2026-04-22_20-33-47.png") },
+          { title: "Storyboard 06", description: "", image: asset(BA + "/process/images/untitled_Export_2026-04-22_20-34-20.png") },
+          { title: "Storyboard 07", description: "Noticing a shift in the light, the survivor looks up and sees a massive alien organism drifting low above the city, its soft tendrils swaying as its central mouth releases spores into the air.", image: asset(BA + "/process/images/untitled_Export_2026-04-22_20-34-36.png") },
+          { title: "Storyboard 08", description: "", image: asset(BA + "/process/images/untitled_Export_2026-04-22_20-34-47.png") },
+          { title: "Storyboard 09", description: "In an extreme close-up, the survivor gazes upward, transfixed by the alien creature drifting above her. Her expression holds a quiet mix of fear, wonder, and disbelief.", image: asset(BA + "/process/images/untitled_Export_2026-04-22_20-35-05.png") },
+        ],
+        visualReferences: [],
+        productImages: [],
+        characterReferences: [],
+        conceptBoard: [],
+        sceneDesign: [
+          { title: "Scene Design 01", image: asset(BA + "/process/images/untitled_Gemini 3.1 Flash (Nano Banana 2)_2026-04-22_20-33-00.png") },
+          { title: "Scene Design 02", image: asset(BA + "/storyboard/u8662573464_httpss.mj.runHTWYpQiAOU0_photorealistic_cinematic_917d4aca-6802-4595-b0c6-bddfc40f371b_0.png") },
+          { title: "Scene Design 03", image: asset(BA + "/process/images/untitled_Gemini 3.1 Flash (Nano Banana 2)_2026-04-23_04-11-37.png") },
+        ],
+        alienDesign: [
+          { title: "Alien Design 01", image: asset(BA + "/alien/untitled_Gemini 3.1 Flash (Nano Banana 2)_2026-04-12_04-50-12.png") },
+          { title: "Alien Design 02", image: asset(BA + "/alien/bottom.png") },
+          { title: "Alien Design 03", image: asset(BA + "/alien/front.png") },
+          { title: "Alien Design 04", image: asset(BA + "/alien/side.png") },
+          { title: "Alien Design 05", image: asset(BA + "/alien/u8662573464_photorealistic_studio_shot_of_a_single_alien_aeri_a96a643f-23f6-428a-8a22-32eb089db9a7_1.png") },
+          { title: "Alien Design 06", image: asset(BA + "/alien/untitled_Gemini 3.1 Flash (Nano Banana 2)_2026-04-10_20-39-55.png") },
+          { title: "Alien Design 07", image: asset(BA + "/alien/untitled_Gemini 3.1 Flash (Nano Banana 2)_2026-04-12_04-07-03.png") },
+          { title: "Alien Design 08", image: asset(BA + "/alien/untitled_Gemini 3.1 Flash (Nano Banana 2)_2026-04-12_04-45-07.png") },
+        ],
+        characterDesign: [],
+      },
+    ];
+
+    function PageTexture() {
+      return (
+        <>
+          <div className="pointer-events-none absolute inset-0 opacity-60">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_12%,rgba(170,230,255,0.24),transparent_20%),radial-gradient(circle_at_86%_74%,rgba(210,255,170,0.2),transparent_22%),linear-gradient(120deg,rgba(255,255,255,0.88),rgba(235,235,230,0.58))]" />
+            <div className="absolute inset-0 bg-[repeating-linear-gradient(0deg,rgba(120,120,120,0.038)_0px,rgba(120,120,120,0.038)_1px,transparent_1px,transparent_5px)] mix-blend-multiply" />
+          </div>
+          <div className="pointer-events-none absolute left-[7%] top-[12%] h-px w-24 rotate-[-28deg] bg-slate-300/50" />
+          <div className="pointer-events-none absolute right-[36%] top-[18%] h-px w-8 rotate-[-16deg] bg-slate-300/45" />
+          <div className="pointer-events-none absolute bottom-[20%] left-[48%] h-px w-28 rotate-[8deg] bg-slate-300/35" />
+          <div className="pointer-events-none absolute bottom-[30%] right-[21%] h-px w-20 rotate-[-20deg] bg-slate-300/35" />
+        </>
+      );
+    }
+
+    function openExternalLink(event, url) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!url || url === "#") return;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function SectionLabel({ title }) {
+      return (
+        <p className="mb-8 text-center text-[9px] uppercase tracking-[0.28em] text-[#747d7f]">
+          {title}
+        </p>
+      );
+    }
+
+    function ProjectCard({ project, index, isSelected, onSelect, onOpen }) {
+      return (
+        <button
+          type="button"
+          onClick={() => (isSelected ? onOpen() : onSelect())}
+          className="group relative text-left focus:outline-none"
+          aria-pressed={isSelected}
+        >
+          <div
+            className={`absolute -inset-5 rounded-[30px] bg-gradient-to-br ${project.accent} blur-2xl transition duration-500 ${
+              isSelected ? "opacity-85" : "opacity-0 group-hover:opacity-35"
+            }`}
+          />
+          <article
+            className={`relative border bg-[#f4f4ee]/80 p-3 backdrop-blur-md transition duration-500 ${
+              isSelected
+                ? "translate-y-[-6px] border-[#b7d8d8] shadow-[0_22px_60px_rgba(80,100,105,0.18)]"
+                : "border-[#d8d8d2] opacity-58 shadow-[0_12px_35px_rgba(90,95,95,0.08)] hover:translate-y-[-3px] hover:opacity-85"
+            }`}
+          >
+            <div className="grid h-[230px] grid-rows-[1fr_54px] border border-white/70 bg-white/70 md:h-[270px]">
+              <div className="relative overflow-hidden bg-[#e8ecec]">
+                <img
+                  src={project.image}
+                  alt={`${project.title} preview`}
+                  style={{ objectPosition: project.imagePosition || "center" }}
+                  className={`h-full w-full object-contain transition duration-500 ${
+                    isSelected
+                      ? "opacity-90 grayscale-0 saturate-[0.92]"
+                      : "opacity-56 grayscale-[35%] saturate-[0.65]"
+                  }`}
+                />
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.1),rgba(185,255,248,0.14)),repeating-linear-gradient(90deg,rgba(255,255,255,0.12)_0px,rgba(255,255,255,0.12)_1px,transparent_1px,transparent_4px)] mix-blend-screen" />
+                <div
+                  className={`absolute left-3 top-3 h-2 w-2 rounded-full transition ${
+                    isSelected
+                      ? "bg-lime-200 shadow-[0_0_14px_rgba(190,255,160,0.9)]"
+                      : "bg-slate-300/60"
+                  }`}
+                />
+                <div className="absolute right-3 top-3 rounded-sm border border-white/60 bg-white/35 px-2 py-1 text-[9px] text-slate-600 backdrop-blur">
+                  {String(index + 1).padStart(2, "0")}
+                </div>
+              </div>
+              <div
+                className={`grid grid-cols-[1fr_auto] items-end border-t px-3 py-2 transition ${
+                  isSelected
+                    ? "border-[#c5dddd] bg-[#20252a] text-[#d7dfdf]"
+                    : "border-[#d8d8d2] bg-[#f2f2ed]/80 text-[#7a8082]"
+                }`}
+              >
+                <div>
+                  <p className={`text-[10px] uppercase tracking-[0.22em] ${isSelected ? "text-cyan-100" : "text-[#6d7375]"}`}>
+                    {project.title}
+                  </p>
+                  <p className="mt-1 text-[8px] tracking-[0.12em] opacity-70">{project.year}</p>
+                </div>
+                <p className="text-[8px] tracking-[0.14em] opacity-70">
+                  {isSelected ? "Open" : "View"}
+                </p>
+              </div>
+            </div>
+          </article>
+        </button>
+      );
+    }
+
+    function HomePage({ selectedIndex, setSelectedIndex, openProject }) {
+      const selectedProject = projects[selectedIndex] || projects[0];
+
+      const goPrevious = () => {
+        setSelectedIndex((current) => {
+          if (current == null) return projects.length - 1;
+          return current === 0 ? projects.length - 1 : current - 1;
+        });
+      };
+      const goNext = () => {
+        setSelectedIndex((current) => {
+          if (current == null) return 0;
+          return current === projects.length - 1 ? 0 : current + 1;
+        });
+      };
+
+      return (
+        <main className="relative min-h-screen overflow-hidden bg-[#f7f7f4] text-[#53585e] selection:bg-cyan-100 selection:text-black">
+          <PageTexture />
+          <div className="pointer-events-none absolute bottom-[9%] right-[8%] font-serif text-[96px] uppercase tracking-[0.12em] text-[#d9d9d3]/30 md:text-[132px]">
+            PORTFOLIO
+          </div>
+          <section className="relative z-10 flex min-h-screen items-center justify-center px-8 py-16 font-mono text-[11px] tracking-[0.06em]">
+            <div className="flex w-full max-w-[880px] flex-col items-center">
+              <div className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10">
+                {projects.map((project, index) => (
+                  <ProjectCard
+                    key={project.id}
+                    project={project}
+                    index={index}
+                    isSelected={selectedIndex === index}
+                    onSelect={() => setSelectedIndex(index)}
+                    onOpen={() => openProject(index)}
+                  />
+                ))}
+              </div>
+              <div className="mt-8 min-h-[42px] text-center">
+                <p className="text-[10px] uppercase tracking-[0.3em] text-[#5b6265]">
+                  {selectedProject.title}
+                </p>
+                <p className="mt-3 text-[9px] tracking-[0.16em] text-[#92999b]">
+                  {selectedProject.type}
+                </p>
+              </div>
+              <div className="mt-5 flex items-center justify-center gap-5">
+                <button type="button" onClick={goPrevious} className="grid h-8 w-8 place-items-center border border-dashed border-slate-300/80 bg-white/30 text-[12px] text-slate-500 transition hover:-translate-x-0.5 hover:border-cyan-200 hover:bg-white/60 hover:text-black focus:outline-none" aria-label="Select previous project">
+                  ‹
+                </button>
+                <p className="min-w-[48px] text-center text-[9px] tracking-[0.18em] text-[#9aa0a2]">
+                  {String(selectedIndex != null ? selectedIndex + 1 : projects.length).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
+                </p>
+                <button type="button" onClick={goNext} className="grid h-8 w-8 place-items-center border border-dashed border-slate-300/80 bg-white/30 text-[12px] text-slate-500 transition hover:translate-x-0.5 hover:border-cyan-200 hover:bg-white/60 hover:text-black focus:outline-none" aria-label="Select next project">
+                  ›
+                </button>
+              </div>
+            </div>
+          </section>
+          <footer className="absolute bottom-10 left-1/2 z-10 -translate-x-1/2 font-mono text-[10px] tracking-[0.16em] text-[#777d7f]">
+            <p className="mb-3">by Shibo Chan | New York</p>
+            <div className="flex items-center justify-center gap-4">
+              <a href="mailto:chanshibo112233@gmail.com" className="grid h-7 w-7 place-items-center rounded-full border border-dashed border-slate-300/80 bg-white/25 text-[#777d7f] transition hover:-translate-y-0.5 hover:border-cyan-200 hover:bg-white/60 hover:text-black focus:outline-none" aria-label="Email" title="Email">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+              </a>
+              <a href="https://www.instagram.com/lesslls/" className="grid h-7 w-7 place-items-center rounded-full border border-dashed border-slate-300/80 bg-white/25 text-[#777d7f] transition hover:-translate-y-0.5 hover:border-violet-200 hover:bg-white/60 hover:text-black focus:outline-none" aria-label="Instagram" title="Instagram">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <circle cx="12" cy="12" r="5" />
+                  <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none" />
+                </svg>
+              </a>
+            </div>
+          </footer>
+        </main>
+      );
+    }
+
+    function ReferenceSection({ title, items = [], showCaptions = false }) {
+      const scrollerRef = useRef(null);
+      if (!items.length) return null;
+
+      const scrollByCard = (direction) => {
+        if (!scrollerRef.current) return;
+        scrollerRef.current.scrollBy({ left: direction * 360, behavior: "smooth" });
+      };
+
+      return (
+        <section className="mx-auto mb-24 max-w-[1040px]">
+          <div className="mb-8 grid grid-cols-[1fr_auto_1fr] items-center gap-6">
+            <div />
+            <p className="text-center text-[9px] uppercase tracking-[0.28em] text-[#747d7f]">{title}</p>
+            <div className="flex items-center justify-end gap-3 text-[9px] tracking-[0.16em] text-[#9aa0a2]">
+              <button type="button" onClick={() => scrollByCard(-1)} className="grid h-7 w-7 place-items-center border border-dashed border-slate-300/80 bg-white/25 text-[12px] transition hover:-translate-x-0.5 hover:border-cyan-200 hover:bg-white/60 hover:text-black focus:outline-none" aria-label={`Scroll ${title} left`}>‹</button>
+              <button type="button" onClick={() => scrollByCard(1)} className="grid h-7 w-7 place-items-center border border-dashed border-slate-300/80 bg-white/25 text-[12px] transition hover:translate-x-0.5 hover:border-cyan-200 hover:bg-white/60 hover:text-black focus:outline-none" aria-label={`Scroll ${title} right`}>›</button>
+            </div>
+          </div>
+          <div className="relative">
+            <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-10 bg-gradient-to-r from-[#f7f7f4] to-transparent" />
+            <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-10 bg-gradient-to-l from-[#f7f7f4] to-transparent" />
+            <div ref={scrollerRef} className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {items.map((item, itemIndex) => (
+                <figure key={`${title}-${itemIndex}`} className="group min-w-[78%] snap-center sm:min-w-[48%] md:min-w-[31%]">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-white/28 transition duration-700 ease-out group-hover:-translate-y-2 group-hover:shadow-[0_24px_60px_rgba(80,95,100,0.16)]">
+                    {item.image ? (
+                      <img src={item.image} alt={item.title || title} className="h-full w-full object-contain opacity-78 grayscale-[8%] saturate-[0.82] transition duration-700 ease-out group-hover:scale-[1.035] group-hover:opacity-95 group-hover:grayscale-0 group-hover:saturate-100" />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center bg-[linear-gradient(135deg,rgba(255,255,255,0.48),rgba(224,246,246,0.22),rgba(244,255,220,0.2))] text-center text-[9px] uppercase tracking-[0.22em] text-[#a0a8a9]">
+                        Image Placeholder
+                      </div>
+                    )}
+                    <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.06),rgba(185,255,248,0.1)),repeating-linear-gradient(90deg,rgba(255,255,255,0.08)_0px,rgba(255,255,255,0.08)_1px,transparent_1px,transparent_5px)] opacity-0 mix-blend-screen transition duration-700 group-hover:opacity-100" />
+                    <div className="absolute right-3 top-3 rounded-sm border border-white/50 bg-white/30 px-2 py-1 text-[8px] tracking-[0.18em] text-[#5d6668] opacity-0 backdrop-blur transition duration-500 group-hover:opacity-100">
+                      {String(itemIndex + 1).padStart(2, "0")}
+                    </div>
+                  </div>
+                  {showCaptions && (
+                    <figcaption className="mt-4 grid gap-2 text-[9px] tracking-[0.12em] text-[#747d7f] md:grid-cols-[140px_1fr]">
+                      <span className="uppercase text-[#555f62]">{item.title}</span>
+                      <span className="leading-5 text-[#8f9697]">{item.note}</span>
+                    </figcaption>
+                  )}
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function StoryboardSection({ items = [] }) {
+      const scrollerRef = useRef(null);
+      if (!items.length) return null;
+
+      const scrollByCard = (direction) => {
+        if (!scrollerRef.current) return;
+        scrollerRef.current.scrollBy({ left: direction * 380, behavior: "smooth" });
+      };
+
+      return (
+        <section className="mx-auto mb-24 max-w-[1040px]">
+          <div className="mb-8 grid grid-cols-[1fr_auto_1fr] items-center gap-6">
+            <div />
+            <p className="text-center text-[9px] uppercase tracking-[0.28em] text-[#747d7f]">Storyboard</p>
+            <div className="flex items-center justify-end gap-3 text-[9px] tracking-[0.16em] text-[#9aa0a2]">
+              <button type="button" onClick={() => scrollByCard(-1)} className="grid h-7 w-7 place-items-center border border-dashed border-slate-300/80 bg-white/25 text-[12px] transition hover:-translate-x-0.5 hover:border-cyan-200 hover:bg-white/60 hover:text-black focus:outline-none" aria-label="Scroll storyboard left">‹</button>
+              <button type="button" onClick={() => scrollByCard(1)} className="grid h-7 w-7 place-items-center border border-dashed border-slate-300/80 bg-white/25 text-[12px] transition hover:translate-x-0.5 hover:border-cyan-200 hover:bg-white/60 hover:text-black focus:outline-none" aria-label="Scroll storyboard right">›</button>
+            </div>
+          </div>
+          <div className="relative">
+            <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-10 bg-gradient-to-r from-[#f7f7f4] to-transparent" />
+            <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-10 bg-gradient-to-l from-[#f7f7f4] to-transparent" />
+            <div ref={scrollerRef} className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {items.map((item, itemIndex) => (
+                <figure key={`storyboard-${itemIndex}`} className="group min-w-[82%] snap-center sm:min-w-[54%] md:min-w-[38%]">
+                  <div className="relative aspect-[4/5] overflow-hidden bg-white/28 transition duration-700 ease-out group-hover:-translate-y-2 group-hover:shadow-[0_24px_60px_rgba(80,95,100,0.16)]">
+                    {item.image ? (
+                      <img src={item.image} alt={item.title || `Storyboard ${itemIndex + 1}`} className="h-full w-full object-contain opacity-80 grayscale-[8%] saturate-[0.82] transition duration-700 ease-out group-hover:scale-[1.035] group-hover:opacity-95 group-hover:grayscale-0 group-hover:saturate-100" />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center bg-[linear-gradient(135deg,rgba(255,255,255,0.48),rgba(224,246,246,0.22),rgba(244,255,220,0.2))] text-center text-[9px] uppercase tracking-[0.22em] text-[#a0a8a9]">
+                        Storyboard Image Placeholder
+                      </div>
+                    )}
+                    <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_42%,rgba(20,24,28,0.76)_100%)] opacity-0 transition duration-500 group-hover:opacity-100" />
+                    <div className="absolute bottom-0 left-0 right-0 translate-y-full px-5 py-5 text-[#edf2f1] transition duration-500 group-hover:translate-y-0">
+                      <p className="mb-2 text-[9px] uppercase tracking-[0.22em] text-cyan-100">
+                        {item.title || `Storyboard ${String(itemIndex + 1).padStart(2, "0")}`}
+                      </p>
+                      {item.description && (
+                        <p className="text-[11px] leading-6 tracking-[0.06em] text-[#dbe2e1]">{item.description}</p>
+                      )}
+                    </div>
+                  </div>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function ProjectDetailPage({ project, index, goHome, goNext }) {
+      return (
+        <main className="relative min-h-screen overflow-hidden bg-[#f7f7f4] text-[#53585e] selection:bg-cyan-100 selection:text-black">
+          <PageTexture />
+          <section className="relative z-10 mx-auto max-w-[1040px] px-7 py-10 font-mono tracking-[0.06em] md:px-12 md:py-14">
+            <header className="mb-16 flex items-center justify-between gap-6 text-[10px] tracking-[0.16em] text-[#7d8586]">
+              <button type="button" onClick={goHome} className="transition hover:text-black focus:outline-none">
+                ← Back to Portfolio
+              </button>
+              <p>{String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</p>
+            </header>
+            <section className="mb-14 text-center">
+              <h1 className="text-[34px] uppercase tracking-[0.18em] text-[#2f3639] md:text-[52px]">
+                {project.title}
+              </h1>
+              <div className="mx-auto mt-6 max-w-[820px] text-[9px] leading-6 tracking-[0.18em] text-[#7c8587]">
+                <p className="uppercase tracking-[0.22em] text-[#687174]">{project.type}</p>
+                <p className="mt-2">
+                  {project.duration} <span className="mx-3 text-[#bec4c4]">|</span> {project.tools} <span className="mx-3 text-[#bec4c4]">|</span> {project.year}
+                </p>
+              </div>
+            </section>
+            <section className="mb-28">
+              <div className="mx-auto max-w-[980px]">
+                {project.video ? (
+                  <video key={project.video} className="block w-full max-h-[72vh] object-contain" src={project.video} poster={project.image} autoPlay muted loop playsInline />
+                ) : (
+                  <>
+                    <img src={project.image} alt={`${project.title} video placeholder`} className="block w-full max-h-[72vh] object-contain opacity-76 grayscale-[10%] saturate-[0.82]" />
+                    <p className="mt-4 text-center text-[9px] uppercase tracking-[0.24em] text-[#9aa0a2]">Final Video Placeholder</p>
+                  </>
+                )}
+              </div>
+            </section>
+            <section className="mx-auto mb-24 max-w-[760px]">
+              <SectionLabel title="Statement" />
+              <p className="text-[13px] leading-8 tracking-[0.045em] text-[#4f585b] md:text-[14px] md:leading-9">
+                {project.statement}
+              </p>
+            </section>
+            {project.visualTreatment?.length > 0 && (
+              <section className="mx-auto mb-24 max-w-[760px]">
+                <SectionLabel title="Visual Treatment" />
+                <div className="space-y-6 text-[13px] leading-8 tracking-[0.045em] text-[#586164] md:text-[14px] md:leading-9">
+                  {project.visualTreatment.map((paragraph, paragraphIndex) => (
+                    <p key={`visual-treatment-${paragraphIndex}`}>{paragraph}</p>
+                  ))}
+                </div>
+              </section>
+            )}
+            <StoryboardSection items={project.storyboard} />
+            <ReferenceSection title="Visual Reference" items={project.visualReferences} />
+            <ReferenceSection title="Product Images" items={project.productImages} />
+            <ReferenceSection title="Protagonist Appearance Reference" items={project.characterReferences} />
+            <ReferenceSection title="Midjourney Concept Board" items={project.conceptBoard} />
+            <ReferenceSection title="Scene Design" items={project.sceneDesign} />
+            <ReferenceSection title="Alien Design" items={project.alienDesign} />
+            <ReferenceSection title="Character Design" items={project.characterDesign} />
+            <section className="mx-auto mb-24 max-w-[900px]">
+              <div className="flex flex-col flex-wrap items-center justify-center gap-4 text-center sm:flex-row sm:gap-5 lg:flex-nowrap lg:gap-6">
+                <a href={project.workflowLink} target="_blank" rel="noopener noreferrer" onClick={(event) => openExternalLink(event, project.workflowLink)} className="group inline-flex min-w-[210px] items-center justify-center border border-[#bdcecc] bg-[#f8f8f3]/72 px-5 py-3.5 text-[9px] uppercase tracking-[0.18em] text-[#4f5b5e] transition hover:-translate-y-0.5 hover:border-cyan-300 hover:bg-white/85 hover:text-black focus:outline-none" aria-label="Open Weavy workflow in a new tab">
+                  Open Weavy Workflow ↗
+                </a>
+                <span className="text-[10px] text-[#b9c2c2]">|</span>
+                <a href={project.materialsLink} target="_blank" rel="noopener noreferrer" onClick={(event) => openExternalLink(event, project.materialsLink)} className="group inline-flex min-w-[210px] items-center justify-center border border-[#bdcecc] bg-[#f8f8f3]/72 px-5 py-3.5 text-[9px] uppercase tracking-[0.18em] text-[#4f5b5e] transition hover:-translate-y-0.5 hover:border-cyan-300 hover:bg-white/85 hover:text-black focus:outline-none" aria-label="Open source materials in a new tab">
+                  Open Source Materials ↗
+                </a>
+              </div>
+            </section>
+            <footer className="mt-16 flex justify-end text-[10px] tracking-[0.16em] text-[#7d8586]">
+              <button type="button" onClick={goNext} className="transition hover:text-black focus:outline-none">
+                Next Project ›
+              </button>
+            </footer>
+          </section>
+        </main>
+      );
+    }
+
+    function App() {
+      const [view, setView] = useState("home");
+      const [selectedIndex, setSelectedIndex] = useState(null);
+
+      const openProject = (index) => {
+        setSelectedIndex(index);
+        setView("detail");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+      const goHome = () => {
+        setView("home");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+      const goNextProject = () => {
+        setSelectedIndex((current) => (current === projects.length - 1 ? 0 : current + 1));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      if (view === "detail") {
+        return (
+          <ProjectDetailPage
+            project={projects[selectedIndex]}
+            index={selectedIndex}
+            goHome={goHome}
+            goNext={goNextProject}
+          />
+        );
+      }
+      return (
+        <HomePage
+          selectedIndex={selectedIndex}
+          setSelectedIndex={setSelectedIndex}
+          openProject={openProject}
+        />
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>
